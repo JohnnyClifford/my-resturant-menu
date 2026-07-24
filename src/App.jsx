@@ -1,10 +1,19 @@
 import { useState } from 'react'
 import MenuCategory from './MenuCategory'
-import menuData from './MenuData'
+import menuData from './menuData'
 import './App.css'
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
+  const [tableNumber, setTableNumber] = useState('')
+  const [kitchenNote, setKitchenNote] = useState('') 
+
+  const handleNoteSubmit = (e) => {
+    e.preventDefault()
+    alert(`Note sent: ${kitchenNote}`)
+    setKitchenNote('')
+  }
+
   const filteredCategories = menuData.categories
     .map(category => {
       const filteredItems = category.items.filter(item =>
@@ -16,13 +25,34 @@ function App() {
         items: filteredItems
       }
     })
-
     .filter(category => category.items.length > 0)
 
   return (
     <div className="app-container">
-      <h1>{menuData.restaurantName}</h1>
-      
+      <h1>{menuData.restaurantName}</h1>  // ← Fixed: lowercase
+
+      <div className="table-container">
+        <input
+          type="text"
+          placeholder="Table number"
+          value={tableNumber}
+          onChange={e => setTableNumber(e.target.value)}
+          className="table-input"
+        />
+        {tableNumber && <p>Ordering for Table {tableNumber}</p>}
+      </div>
+
+      <form onSubmit={handleNoteSubmit}>
+        <input
+          type="text"
+          placeholder="Kitchen note"
+          value={kitchenNote}
+          onChange={(e) => setKitchenNote(e.target.value)}
+        />
+        <button type="submit">Send</button>
+      </form>
+      {kitchenNote && <p>Note: {kitchenNote}</p>}
+
       <div className="search-container">
         <input
           type="text"
